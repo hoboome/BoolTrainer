@@ -118,10 +118,12 @@ def generate_task(kind, rng=None):
                   f"Введите {_digits_phrase(2 ** len(names))} подряд.")
         correct = "".join(str(r) for r in table.results)
     elif kind == "sdnf":
-        prompt = f"Запишите СДНФ функции F = {text}."
+        prompt = (f"Запишите СДНФ функции F = {text}. "
+                  "В каждом терме должны быть все переменные, термы соединяются через OR.")
         correct = sdnf(table)
     else:
-        prompt = f"Упростите выражение F = {text}."
+        prompt = (f"Упростите выражение F = {text}. "
+                  "Ответ не должен быть длиннее минимальной ДНФ.")
         correct = minimize_table(table).expression
     return Task(kind, text, names, prompt, correct)
 

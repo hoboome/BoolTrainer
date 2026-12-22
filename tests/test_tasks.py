@@ -31,6 +31,9 @@ def test_generation_is_reproducible_with_seed():
     a = generate_task("sdnf", random.Random(7))
     b = generate_task("sdnf", random.Random(7))
     assert a.expression == b.expression
+    # в тексте задания указаны условия, по которым проверяется ответ
+    assert "в каждом терме должны быть все переменные" in a.prompt.lower()
+    assert "не должен быть длиннее минимальной" in generate_task("simplify", random.Random(7)).prompt
 
 
 def test_table_answer_checking():
@@ -90,3 +93,4 @@ def test_generated_expressions_have_no_trivial_parts():
         for _ in range(300):
             task = generate_task(kind, rng)
             assert not _has_trivial_part(parse(task.expression)), task.expression
+
